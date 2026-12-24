@@ -5,6 +5,13 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.1-beta] — 2026-12-24 — security update
+
+### Security
+- Built with Go 1.26.12, which fixes two denial-of-service issues in the standard library's
+  `net/http` (GO-2026-7051: IDNA processing; GO-2026-7052: trailers). No other changes; servers
+  connected to Unth Recover Cloud can install it with the Update button on the Servers page.
+
 ## [0.6.0-beta] — 2026-11-16 — one-click backups from Unth Recover Cloud
 
 ### Added
