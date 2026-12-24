@@ -132,11 +132,11 @@ func Suggest(c Candidate) JobSuggestion {
 	}
 	switch plat {
 	case PlatformCoolify:
-		s.PasswordHint = "Coolify → the database resource → General → Password"
+		s.PasswordHint = "Coolify → the database resource → General → Password" // #nosec G101 -- where to find the password (UI text), not a credential
 	case PlatformDokploy:
-		s.PasswordHint = "Dokploy → the database → General → Database Password"
+		s.PasswordHint = "Dokploy → the database → General → Database Password" // #nosec G101 -- where to find the password (UI text), not a credential
 	default:
-		s.PasswordHint = "the value of POSTGRES_PASSWORD in the container's environment / compose file"
+		s.PasswordHint = "the value of POSTGRES_PASSWORD in the container's environment / compose file" // #nosec G101 -- where to find the password (UI text), not a credential
 	}
 	if img := strings.ToLower(c.Image); imageRef.MatchString(img) && !strings.HasPrefix(img, "sha256:") {
 		s.RestoreImage = img // same image as the source: same extensions (PostGIS, TimescaleDB, ...)
